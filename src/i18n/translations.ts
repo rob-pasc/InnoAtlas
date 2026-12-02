@@ -75,6 +75,9 @@ export type Translations = {
   footerResearchHref:  string
   footerResearchLabel: string
   footerLegalNavLabel: string
+  footerFundingLabel:  string
+  /** Logo link targets. Interreg ABH publishes in German only. */
+  fundingHrefs:        { interreg: string; swissConfederation: string; wir: string }
   legalLinks:          { label: string; href: string }[]
 }
 
@@ -159,6 +162,12 @@ const de: Translations = {
   footerResearchHref:  'https://www.fhv.at/forschung/business-informatics',
   footerResearchLabel: 'Forschungszentrum Business Informatics',
   footerLegalNavLabel: 'Rechtliche Informationen',
+  footerFundingLabel:  'Förderung und Partner',
+  fundingHrefs: {
+    interreg:           'https://www.interreg.org/',
+    swissConfederation: 'https://www.seco.admin.ch/de/interreg-de',
+    wir:                'https://www.wissenschaftsverbund.org/',
+  },
   legalLinks: [
     { label: 'Impressum',        href: 'https://www.fhv.at/impressum' },
     { label: 'Datenschutz',      href: 'https://www.fhv.at/datenschutz' },
@@ -245,6 +254,12 @@ const en: Translations = {
   footerResearchHref:  'https://www.fhv.at/en/research/business-informatics',
   footerResearchLabel: 'Research Centre for Business Informatics',
   footerLegalNavLabel: 'Legal information',
+  footerFundingLabel:  'Funding and partners',
+  fundingHrefs: {
+    interreg:           'https://www.interreg.org/',
+    swissConfederation: 'https://www.seco.admin.ch/en/interreg-en',
+    wir:                'https://www.wissenschaftsverbund.org/englisch',
+  },
   legalLinks: [
     { label: 'Imprint',   href: 'https://www.fhv.at/en/misc/footer/imprint' },
     { label: 'Data Protection',  href: 'https://www.fhv.at/en/misc/footer/data-protection' },
