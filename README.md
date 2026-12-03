@@ -13,8 +13,10 @@ An interactive map platform for exploring innovation projects across Austria and
 
 ```bash
 npm install
-npm run dev       # dev server at http://localhost:5173
-npm run build     # production build → /dist
+npm run dev         # dev server at http://localhost:5173 (example data)
+npm run dev:real    # dev server with the real project data
+npm run build       # production build → /dist (example data)
+npm run build:real  # production build → /dist (real project data)
 npm run preview   # preview the production build locally
 npm run lint      # run ESLint
 ```
@@ -23,11 +25,14 @@ npm run lint      # run ESLint
 
 ## Adding or editing projects
 
-Projects are stored in a single Excel file:
+Projects are stored in Excel. There are two workbooks with the same structure, and each build ships exactly one of them:
 
-```
-src/data/InnoAtlasExampleDataSet.xlsx
-```
+| File | Used by |
+|------|---------|
+| `src/data/InnoAtlasExampleDataSet.xlsx` | `npm run dev`, `npm run build` (example data) |
+| `src/data/InnoAtlasDataSet.xlsx` | `npm run dev:real`, `npm run build:real` (actual project data) |
+
+The choice is made by Vite's `--mode real` in `config/vite.config.ts`; a build fails if its workbook is missing. To deploy both versions, run two hosting services (e.g. two Render static sites) from the same repo, one with the build command `npm install && npm run build` and one with `npm install && npm run build:real`.
 
 The app fetches and parses this file at runtime – no build step is needed after editing it. Just save the file and reload the browser.
 
@@ -121,7 +126,7 @@ Keep the numbers gapless (1, 2, 3 …) to avoid confusion, though gaps are harml
 
 ### Step-by-step: adding a new project
 
-1. Open `src/data/InnoAtlasExampleDataSet.xlsx`.
+1. Open the workbook (`InnoAtlasDataSet.xlsx` for real data, `InnoAtlasExampleDataSet.xlsx` for the example set).
 2. Go to the `ger` sheet (and `eng` if you have an English version).
 3. Add a new row at the bottom. Give it a unique `ID` (continue the existing numbering).
 4. Fill in all required columns. Leave optional columns blank if you don't have the data.

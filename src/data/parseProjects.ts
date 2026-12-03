@@ -1,7 +1,8 @@
 // import * as XLSX from 'xlsx'
 const XLSX = await import('xlsx') //lazy-load the XLSX library to avoid bundling it in the initial load
 
-import xlsxUrl from './InnoAtlasExampleDataSet.xlsx?url'
+// Resolved in config/vite.config.ts: example data by default, real data in `--mode real`
+import xlsxUrl from '@dataset?url'
 import type { Partner, Project } from '../types/project'
 
 // ---------------------------------------------------------------------------

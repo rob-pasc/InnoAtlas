@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite --config config/vite.config.ts",
+    "dev:real": "vite --config config/vite.config.ts --mode real",
     "build": "tsc -b && vite build --config config/vite.config.ts",
+    "build:real": "tsc -b && vite build --config config/vite.config.ts --mode real",
     "lint": "eslint . --config config/eslint.config.js",
     "preview": "vite preview --config config/vite.config.ts"
   },
