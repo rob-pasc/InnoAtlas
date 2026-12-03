@@ -5,6 +5,7 @@ import { useT } from './i18n/translations'
 import Navbar from './components/layout/Navbar'
 import Sidebar from './components/layout/Sidebar'
 import Footer from './components/layout/Footer'
+import PrototypeBanner from './components/layout/PrototypeBanner'
 import HeroSection from './components/sections/HeroSection'
 import StatsSection from './components/sections/StatsSection'
 import FilterMapSection from './components/sections/FilterMapSection'
@@ -35,6 +36,8 @@ function AppContent() {
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
       <div className="md:ml-20 flex-1 flex flex-col min-w-0">
+        {/* MODE is replaced at build time, so `build:real` drops the banner entirely */}
+        {import.meta.env.MODE !== 'real' && <PrototypeBanner />}
         <Navbar onMenuToggle={() => setSidebarOpen((o) => !o)} menuOpen={sidebarOpen} />
         {/* Exactly one <main>. The stats band spans the full viewport width, so
             the content max-width sits on the wrappers rather than on <main>. */}

@@ -97,7 +97,7 @@ const de: Translations = {
   // Discretionary hyphens are invisible at ordinary widths and give the two
   // long compound words legal wrap points in a 320px reflow viewport.
   navTitle:    'Innovations\u00ADland\u00ADkarte Bodensee\u00ADregion',
-  navSubtitle: 'Innovationslandkarte der Labore des Wissenschaftsverbundes Vierländerregion Bodensee – Prototyp',
+  navSubtitle: 'Innovationslandkarte der Labore des Wissenschaftsverbundes Vierländerregion Bodensee',
 
   heroHeading:    'Was ist die Innovationslandkarte?',
   heroSubheading: 'Innovationen aus der Vierländerregion entdecken und vernetzen',
@@ -189,7 +189,7 @@ const en: Translations = {
   menuLabel:       'Menu',
 
   navTitle:    'Innovation Map Lake Constance Region',
-  navSubtitle: 'Innovation Map of the W4 Labs – Wissenschaftsverbund Vierländerregion Bodensee – Prototype',
+  navSubtitle: 'Innovation Map of the W4 Labs – Wissenschaftsverbund Vierländerregion Bodensee',
 
   heroHeading:    'What is the Innovation Map?',
   heroSubheading: 'Discover and connect innovations from the four-country Lake Constance region',
