@@ -67,10 +67,10 @@ export type Translations = {
 
   // StatsSection
   statsHeading:       string
-  statLabelCountries: string
-  statLabelEntries:   string
-  statLabelPartners:  string
-  statLabelTopics:    string
+  statLabelCountries: (count: number) => string
+  statLabelEntries:   (count: number) => string
+  statLabelPartners:  (count: number) => string
+  statLabelTopics:    (count: number) => string
 
   // Footer
   footerOrgHref:       string
@@ -157,10 +157,10 @@ const de: Translations = {
   lead:            'Lead',
 
   statsHeading:       'Innovationslandkarte in Zahlen',
-  statLabelCountries: 'Länder',
-  statLabelEntries:   'Einträge',
-  statLabelPartners:  'Projektbeteiligte',
-  statLabelTopics:    'Themen',
+  statLabelCountries: (count) => count === 1 ? 'Land' : 'Länder',
+  statLabelEntries:   (count) => count === 1 ? 'Eintrag' : 'Einträge',
+  statLabelPartners:  (count) => count === 1 ? 'Projektbeteiligte:r' : 'Projektbeteiligte',
+  statLabelTopics:    (count) => count === 1 ? 'Thema' : 'Themen',
 
   footerOrgHref:       'https://www.fhv.at/',
   footerResearchHref:  'https://www.fhv.at/forschung/business-informatics',
@@ -251,10 +251,10 @@ const en: Translations = {
   lead:            'Lead',
 
   statsHeading:       'Innovation Map in Numbers',
-  statLabelCountries: 'Countries',
-  statLabelEntries:   'Entries',
-  statLabelPartners:  'Project Participants',
-  statLabelTopics:    'Topics',
+  statLabelCountries: (count) => count === 1 ? 'Country' : 'Countries',
+  statLabelEntries:   (count) => count === 1 ? 'Entry' : 'Entries',
+  statLabelPartners:  (count) => count === 1 ? 'Project Participant' : 'Project Participants',
+  statLabelTopics:    (count) => count === 1 ? 'Topic' : 'Topics',
 
   footerOrgHref:       'https://www.fhv.at/en',
   footerResearchHref:  'https://www.fhv.at/en/research/business-informatics',
