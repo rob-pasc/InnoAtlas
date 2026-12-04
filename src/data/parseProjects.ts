@@ -4,6 +4,7 @@ const XLSX = await import('xlsx') //lazy-load the XLSX library to avoid bundling
 // Resolved in config/vite.config.ts: example data by default, real data in `--mode live`
 import xlsxUrl from '@dataset?url'
 import type { Partner, Project } from '../types/project'
+import { findTextLimitViolations } from '../config/textLimits'
 
 // ---------------------------------------------------------------------------
 // Normalisation helpers
@@ -95,6 +96,14 @@ function mapRowToProject(row: RawRow): Project | null {
       row,
     )
     return null
+  }
+
+  // Too-long texts are still shown (never truncated), but flagged; the
+  // build fails on them, see config/vite.config.ts.
+  for (const { column, length, limit } of findTextLimitViolations(row)) {
+    console.warn(
+      `[parseProjects] Project ${id} ("${title}"): ${column} has ${length} characters, limit is ${limit}`,
+    )
   }
 
   // --- Safe to build the Project (validated values reused below) ---

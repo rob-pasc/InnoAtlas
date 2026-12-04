@@ -84,10 +84,10 @@ Each row is one project. The columns are:
 | Column | Description |
 |--------|-------------|
 | `DisplayOrder` | Pin this project to the top of the list. Enter a positive integer (e.g. `1`, `2`, `3`). Pinned projects are shown first (lowest number first); all others follow in alphabetical order. Leave blank for alphabetical placement. |
-| `ProjectSubtitle` | Short tagline shown on the project card |
-| `ProjectDescription` | Main descriptive text |
-| `ProjectObjective` | Project objectives |
-| `ProjectResults` | Results or outcomes |
+| `ProjectSubtitle` | Short tagline shown on the project card (max. 120 characters) |
+| `ProjectDescription` | Main descriptive text (max. 700 characters) |
+| `ProjectObjective` | Project objectives (max. 600 characters) |
+| `ProjectResults` | Results or outcomes (max. 600 characters) |
 | `ContactPersonName` | Contact person's name |
 | `ContactPersonOrganisation` | Contact person's organisation |
 | `ContactPersonEmail` | Contact email |
@@ -114,6 +114,19 @@ These values must match exactly (they drive the filter chips and map pin colours
 Multiple values are supported in any filter column – separate them with commas (e.g. `Wirtschaft, Umwelt`).
 
 The **first** value in `FilterTopic` determines the colour of the project's map pin.
+
+### Text length limits
+
+The free-text columns have a maximum length, set in `src/config/textLimits.ts`:
+
+| Column | Max. characters |
+|--------|-----------------|
+| `ProjectSubtitle` | 120 |
+| `ProjectDescription` | 700 |
+| `ProjectObjective` | 600 |
+| `ProjectResults` | 600 |
+
+Texts are never cut off in the app. A text over its limit is still shown, but the browser console warns about it, the dev server prints a warning, and **`npm run build` / `npm run build:live` fail** with a list of the offending rows. Shorten the text in the workbook; the panel shows each text as a single paragraph, so line breaks are lost anyway.
 
 ### Data cleaning rules
 

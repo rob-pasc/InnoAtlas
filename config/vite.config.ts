@@ -1,10 +1,11 @@
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { defineConfig, loadEnv } from 'vite'
+import { defineConfig, loadEnv, type Plugin } from 'vite'
 import svgr from 'vite-plugin-svgr'
 import react, { reactCompilerPreset } from '@vitejs/plugin-react'
 import babel from '@rolldown/plugin-babel'
 import tailwindcss from '@tailwindcss/vite'
+import { findTextLimitViolations } from '../src/config/textLimits.ts'
 
 // Which Excel workbook the app loads. `--mode live` (npm run dev:live /
 // build:live, the site deployed at innovationslandkarte-bodensee.eu) uses the
@@ -14,6 +15,34 @@ const DATASETS = {
   example: 'InnoAtlasExampleDataSet.xlsx',
   live:    'InnoAtlasDataSet.xlsx',
 } as const
+
+// Checks the free-text columns of every sheet against TEXT_LIMITS
+// (src/config/textLimits.ts). A build fails while a text is too long, so it
+// can't reach the deployed site; the dev server only warns.
+function textLimitsCheck(datasetPath: string, file: string): Plugin {
+  let isBuild = false
+  return {
+    name: 'innoatlas:text-limits',
+    configResolved(config) {
+      isBuild = config.command === 'build'
+    },
+    async buildStart() {
+      const XLSX = await import('xlsx')
+      const workbook = XLSX.read(readFileSync(datasetPath))
+      const problems = workbook.SheetNames.flatMap((sheet) =>
+        XLSX.utils.sheet_to_json<Record<string, unknown>>(workbook.Sheets[sheet]).flatMap((row) =>
+          findTextLimitViolations(row).map(({ column, length, limit }) =>
+            `  ${sheet}, ID ${row['ID']}: ${column} has ${length} characters (limit ${limit}, ${length - limit} too many)`,
+          ),
+        ),
+      )
+      if (!problems.length) return
+      const message = `Texts too long in src/data/${file}:\n${problems.join('\n')}`
+      if (isBuild) this.error(message)
+      else this.warn(message)
+    },
+  }
+}
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
@@ -36,6 +65,7 @@ export default defineConfig(({ mode }) => {
       alias: [{ find: /^@dataset(?=\?|$)/, replacement: datasetPath }],
     },
     plugins: [
+      textLimitsCheck(datasetPath, file),
       svgr(),
       tailwindcss(),
       react(),
