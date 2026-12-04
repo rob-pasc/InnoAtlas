@@ -1,19 +1,11 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
-
-export type Lang = 'de' | 'en'
-
-type LanguageContextValue = {
-  lang:    Lang
-  setLang: (lang: Lang) => void
-}
+import { LanguageContext, type Lang } from './language'
 
 function getLangFromUrl(): Lang {
   const p = new URLSearchParams(window.location.search).get('lang')
   return p === 'en' ? 'en' : 'de'  // unknown values fall back to 'de'
 }
-
-const LanguageContext = createContext<LanguageContextValue | null>(null)
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(getLangFromUrl)
@@ -43,10 +35,4 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       {children}
     </LanguageContext.Provider>
   )
-}
-
-export function useLanguage(): LanguageContextValue {
-  const ctx = useContext(LanguageContext)
-  if (!ctx) throw new Error('useLanguage must be used within a LanguageProvider')
-  return ctx
 }

@@ -51,6 +51,16 @@ export default function FilterMapSection({ projects, loading, error }: FilterMap
   const [canScrollUp,   setCanScrollUp]   = useState(false)
   const [canScrollDown, setCanScrollDown] = useState(false)
 
+  // Deselect whenever the filters change. Adjusted during render (not in an
+  // effect) so the stale selection never renders:
+  // https://react.dev/learn/you-might-not-need-an-effect#adjusting-some-state-when-a-prop-changes
+  const filterKey = JSON.stringify([activeTopic, activeFokus, activeStatus, searchQuery])
+  const [prevFilterKey, setPrevFilterKey] = useState(filterKey)
+  if (filterKey !== prevFilterKey) {
+    setPrevFilterKey(filterKey)
+    setSelectedProjectId(null)
+  }
+
   const activeFilterCount = activeTopic.length + activeFokus.length + activeStatus.length + (searchQuery ? 1 : 0)
 
   function updateScrollState() {
@@ -97,14 +107,13 @@ export default function FilterMapSection({ projects, loading, error }: FilterMap
     return () => ro.disconnect()
   }, [])
 
-  // Deselect and reset carousel scroll whenever filters change
+  // Reset carousel scroll whenever filters change
   useEffect(() => {
-    setSelectedProjectId(null)
     if (scrollRef.current) {
       scrollRef.current.scrollLeft = 0
     }
     updateScrollState()
-  }, [activeTopic, activeFokus, activeStatus, searchQuery])
+  }, [filterKey])
 
   const selectedProject = filteredProjects.find((p) => p.id === selectedProjectId)
   const panelOpen = selectedProject !== undefined

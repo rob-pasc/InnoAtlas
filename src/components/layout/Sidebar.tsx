@@ -1,6 +1,6 @@
 import React, { useRef } from 'react'
 // import LogoS from '../../assets/icons/fhv-logo-s.svg?react'
-import { useLanguage } from '../../i18n/LanguageContext'
+import { useLanguage } from '../../i18n/language'
 import { useT } from '../../i18n/translations'
 import { useMediaQuery } from '../../hooks/useMediaQuery'
 import { useModalOverlay } from '../../hooks/useModalOverlay'

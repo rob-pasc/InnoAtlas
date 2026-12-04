@@ -1,4 +1,4 @@
-import { useLanguage } from '../../i18n/LanguageContext'
+import { useLanguage } from '../../i18n/language'
 
 // Rendered only in the example-data build (see App.tsx). The copy lives here
 // rather than in translations.ts so the real build contains none of it.

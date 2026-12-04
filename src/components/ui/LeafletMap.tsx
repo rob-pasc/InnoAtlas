@@ -73,7 +73,7 @@ function BoundsFitter({ projects, reducedMotion }: { projects: Project[]; reduce
       // flyTo() falls back to setView() when animation is disabled.
       animate: !reducedMotion,
     })
-  }, [projects, reducedMotion]) // map is a stable instance – intentionally omitted from deps
+  }, [map, projects, reducedMotion])
 
   return null
 }
