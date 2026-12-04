@@ -51,4 +51,7 @@ export type Project = {
     link: string | null
     credits: string | null
   }
+
+  /** URL of the project brief as a PDF (e.g. /briefs/01-on-demand-busse-fuer-mitarbeitende-bei-zf.pdf). Null = no brief section. */
+  briefLink: string | null
 }

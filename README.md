@@ -100,6 +100,11 @@ Each row is one project. The columns are:
 | `FilterLab` | Lab affiliation(s), comma-separated |
 | `ImageLink` | Full URL to a project image |
 | `ImageCredits` | Image attribution text |
+| `ProjectBriefLink` | URL of the project brief as a PDF (e.g. `/briefs/01-on-demand-busse-fuer-mitarbeitende-bei-zf.pdf`). If set, the detail panel shows a "Projektsteckbrief" section between the partners and the contact that opens the PDF in a new tab. |
+
+### Project briefs (PDF)
+
+The PDF versions of the partner briefs live in `public/briefs/` and are copied to `dist/briefs/` unchanged. Name each file `<ID>-<slug>.pdf`: the two-digit project ID, then the German project title in lower case, with umlauts written out (`ä` → `ae`, `ß` → `ss`) and every run of other characters replaced by one hyphen, e.g. `13-gueterverkehr-auf-dem-bodensee.pdf`. Prefer the final PDF a partner publishes on the project website; otherwise export the brief's `.docx` (Word: *File → Export → PDF*). Then enter the file's path in `ProjectBriefLink` in both sheets. The briefs are in German only, so the English sheet links to the same file. Publish a brief only once the partner has agreed and the template placeholders are filled in or removed.
 
 ### Valid filter values
 

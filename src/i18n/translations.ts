@@ -60,6 +60,8 @@ export type Translations = {
   duration:        string
   location:        string
   projectPartners: string
+  projectBrief:     string   // heading of the PDF brief section
+  projectBriefLink: string   // its link text
   contact:         string
   lead:            string   // suffix for the lead partner, e.g. "(Lead)"
 
@@ -149,6 +151,8 @@ const de: Translations = {
   duration:        'Laufzeit',
   location:        'Standort',
   projectPartners: 'Projektpartner',
+  projectBrief:     'Projektsteckbrief',
+  projectBriefLink: 'Steckbrief als PDF',
   contact:         'Kontakt',
   lead:            'Lead',
 
@@ -241,6 +245,8 @@ const en: Translations = {
   duration:        'Duration',
   location:        'Location',
   projectPartners: 'Project partners',
+  projectBrief:     'Project brief',
+  projectBriefLink: 'Brief as PDF (in German)',
   contact:         'Contact',
   lead:            'Lead',
 

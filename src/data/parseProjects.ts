@@ -176,6 +176,8 @@ function mapRowToProject(row: RawRow): Project | null {
       credits: clean(row['ImageCredits']),
     },
 
+    briefLink: clean(row['ProjectBriefLink']),
+
     website: website!,
   }
 }

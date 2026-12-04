@@ -178,6 +178,22 @@ export default function ProjectDetailPanel({ project, onClose, activeFilters, on
           ))}
         </div>
 
+        {/* Project brief (PDF) */}
+        {project.briefLink && (
+          <div className="flex flex-col gap-1">
+            <p className="type-copy-em text-ink">{t.projectBrief}</p>
+            <a
+              href={project.briefLink}
+              target="_blank"
+              rel="noreferrer"
+              className="type-link text-ink inline-flex items-center gap-1 self-start"
+            >
+              <ArrowTopRightIcon className="w-3 h-3 shrink-0" aria-hidden="true" />
+              {t.projectBriefLink}
+            </a>
+          </div>
+        )}
+
         {/* Contact */}
         {hasContact && (
           <div className="flex flex-col">
