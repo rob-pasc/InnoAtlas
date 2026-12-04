@@ -71,6 +71,25 @@ export default defineConfig(({ mode }) => {
       react(),
       babel({ presets: [reactCompilerPreset()] }),
     ],
+    build: {
+      rolldownOptions: {
+        output: {
+          // Sort the emitted files by kind instead of keeping them all side by
+          // side in dist/assets/: logos get their own folder, other images
+          // join the ones copied from public/images/ in dist/images/. JS, CSS
+          // and the dataset stay at the top level of dist/assets/.
+          assetFileNames: ({ names, originalFileNames }) => {
+            if (originalFileNames.some((f) => f.includes('/assets/logos/'))) {
+              return 'assets/logos/[name]-[hash][extname]'
+            }
+            if (/\.(svg|png|jpe?g|webp|avif|gif)$/i.test(names[0] ?? '')) {
+              return 'images/[name]-[hash][extname]'
+            }
+            return 'assets/[name]-[hash][extname]'
+          },
+        },
+      },
+    },
     server: {
       watch: {
         // WSL2: inotify doesn't fire on /mnt/c (Windows FS) → fall back to polling
