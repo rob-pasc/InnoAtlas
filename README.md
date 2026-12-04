@@ -14,9 +14,9 @@ An interactive map platform for exploring innovation projects across Austria and
 ```bash
 npm install
 npm run dev         # dev server at http://localhost:5173 (example data)
-npm run dev:real    # dev server with the real project data
+npm run dev:live    # dev server with the real project data
 npm run build       # production build → /dist (example data)
-npm run build:real  # production build → /dist (real project data)
+npm run build:live  # production build → /dist (real project data, live site)
 npm run preview   # preview the production build locally
 npm run lint      # run ESLint
 ```
@@ -30,9 +30,20 @@ Projects are stored in Excel. There are two workbooks with the same structure, a
 | File | Used by |
 |------|---------|
 | `src/data/InnoAtlasExampleDataSet.xlsx` | `npm run dev`, `npm run build` (example data) |
-| `src/data/InnoAtlasDataSet.xlsx` | `npm run dev:real`, `npm run build:real` (actual project data) |
+| `src/data/InnoAtlasDataSet.xlsx` | `npm run dev:live`, `npm run build:live` (actual project data) |
 
-The choice is made by Vite's `--mode real` in `config/vite.config.ts`; a build fails if its workbook is missing. To deploy both versions, run two hosting services (e.g. two Render static sites) from the same repo, one with the build command `npm install && npm run build` and one with `npm install && npm run build:real`.
+The choice is made by Vite's `--mode live` in `config/vite.config.ts`; a build fails if its workbook is missing.
+
+## Deployment
+
+There are two deployed versions:
+
+| Version | Build | Hosted on | Config from |
+|---------|-------|-----------|-------------|
+| Prototype (example data, prototype banner) | `npm run build` | Render, `https://innoatlas.onrender.com` | Render **Environment** variables |
+| Live (real data) | `npm run build:live`, run locally | FHV webspace, `https://innovationslandkarte-bodensee.eu` | `.env.live` (committed) |
+
+For the live site, build locally and upload the contents of `dist/` to the webspace over ssh. `.env.live` holds the site URL and the CARTO key. Vite reads it only in `--mode live`, so it doesn't affect the Render build.
 
 The app fetches and parses this file at runtime – no build step is needed after editing it. Just save the file and reload the browser.
 
@@ -145,10 +156,11 @@ Keep the numbers gapless (1, 2, 3 …) to avoid confusion, though gaps are harml
 
 ## Map basemap (CARTO API key)
 
-The map uses CARTO's light raster basemap, which shows an "API KEY REQUIRED" watermark without a key. The key is read from `VITE_CARTO_KEY` at build time and is never committed:
+The map uses CARTO's light raster basemap, which shows an "API KEY REQUIRED" watermark without a key. The key is read from `VITE_CARTO_KEY` at build time. It ships in the JS bundle anyway, so it is protected by CARTO's domain restriction, not by secrecy:
 
-- **Render:** **Environment** → `VITE_CARTO_KEY` = the production key, then rebuild. That key is restricted to `innoatlas.onrender.com`, so it is safe to ship to the browser but does not work on localhost.
-- **Local development:** put a separate, unrestricted key in a git-ignored `.env.local` as `VITE_CARTO_KEY=…`. Without one, the map shows the watermark locally; everything else works.
+- **Render:** **Environment** → `VITE_CARTO_KEY` = the production key, then rebuild. That key is restricted to `innoatlas.onrender.com` and `innovationslandkarte-bodensee.eu`, so it is safe to ship to the browser but does not work on localhost.
+- **Live build:** the same key, committed in `.env.live`.
+- **Local development:** the domain restriction blocks localhost, so the map shows the watermark locally; everything else works.
 
 Keys are managed at [carto.com/basemaps/apikey](https://carto.com/basemaps/apikey) (free for non-commercial use up to 5M requests a month).
 
@@ -156,6 +168,6 @@ Keys are managed at [carto.com/basemaps/apikey](https://carto.com/basemaps/apike
 
 ## Link preview image
 
-`public/og-image.jpg` (1200 × 630) is shown when the site is shared in Teams, Slack, LinkedIn etc. Link-preview scrapers need an absolute image URL, so set the `VITE_SITE_URL` environment variable to the deployed origin (no trailing slash) at build time. On Render: **Environment** → `VITE_SITE_URL` = `https://innoatlas.onrender.com`, then rebuild. Locally, put it in a git-ignored `.env.local`. If unset, the image URL stays relative and most previews show no image.
+`public/og-image.jpg` (1200 × 630) is shown when the site is shared in Teams, Slack, LinkedIn etc. Link-preview scrapers need an absolute image URL, so set the `VITE_SITE_URL` environment variable to the deployed origin (no trailing slash) at build time. On Render: **Environment** → `VITE_SITE_URL` = `https://innoatlas.onrender.com`, then rebuild. The live build takes it from the committed `.env.live`. If unset, the image URL stays relative and most previews show no image.
 
 **Photo credit:** [“Lake Constance in Lindau, Germany, 20250502 0908 8490”](https://commons.wikimedia.org/wiki/File:Lake_Constance_in_Lindau,_Germany,_20250502_0908_8490.jpg) by Jakub Hałun, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped and overlaid with title text; the credit is also printed in the image.

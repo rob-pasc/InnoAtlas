@@ -36,8 +36,8 @@ function AppContent() {
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
       <div className="md:ml-20 flex-1 flex flex-col min-w-0">
-        {/* MODE is replaced at build time, so `build:real` drops the banner entirely */}
-        {import.meta.env.MODE !== 'real' && <PrototypeBanner />}
+        {/* MODE is replaced at build time, so `build:live` drops the banner entirely */}
+        {import.meta.env.MODE !== 'live' && <PrototypeBanner />}
         <Navbar onMenuToggle={() => setSidebarOpen((o) => !o)} menuOpen={sidebarOpen} />
         {/* Exactly one <main>. The stats band spans the full viewport width, so
             the content max-width sits on the wrappers rather than on <main>. */}
